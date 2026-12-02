@@ -1,9 +1,504 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Funding Rate Arbitrage Scanner</title><style>html,body{margin:0;padding:0;background:#f4f6fb}body{padding:10px}</style></head><body><div id="fa-host"><style>:host{all:initial;display:block}#fa-app{--bg:#f4f6fb;--cd:#fff;--c2:#eef1f8;--ln:#dfe4ef;--tx:#15203b;--mu:#5d6b88;--lg:#0c9d62;--sh:#e03a4e;--ac:#5b4bdb;--wn:#c77d0a;--lgb:#e5f7ee;--shb:#fdeaec;max-width:1240px;margin:0 auto;padding:0;background:var(--bg);color:var(--tx);border-radius:14px;overflow:hidden;line-height:1.45;text-align:left;font-size:15px}#fa-app.fa-dark{--bg:#0e1424;--cd:#161e33;--c2:#1c2640;--ln:#27324f;--tx:#e8edf8;--mu:#93a1c0;--lg:#2ad08a;--sh:#ff6577;--ac:#8b7dff;--wn:#f0b44c;--lgb:#12342c;--shb:#3a1c26}#fa-app,#fa-app *{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;font-style:normal !important}#fa-app p,#fa-app h1,#fa-app h2{margin:0;padding:0;border:0}#fa-app .fa-hd{background:linear-gradient(120deg,#3b2fb8,#6a4df0 60%,#8a6cff);color:#fff;padding:22px 22px 18px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}#fa-app .fa-hd h1{font-size:1.5em;font-weight:800;color:#fff}#fa-app .fa-hd p{opacity:.85;font-size:.88em;margin-top:3px;color:#fff}#fa-app .fa-bd{padding:18px 22px 22px}#fa-app button,#fa-app select,#fa-app input{font-size:.95em;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;margin:0}#fa-app button{cursor:pointer;font-weight:600}#fa-app .fa-hd button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}#fa-app .fa-hd .fa-go{background:#fff;color:#3b2fb8;border-color:#fff}#fa-app :focus-visible{outline:2px solid var(--ac);outline-offset:2px}#fa-app .fa-upd{font-size:.8em;opacity:.9;margin-right:6px}#fa-app .fa-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}#fa-app .fa-k{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}#fa-app .fa-k small{display:block;color:var(--mu);font-size:.74em;font-weight:600}#fa-app .fa-k b{font-size:1.4em}#fa-app .fa-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}#fa-app .fa-chip{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid var(--ln);background:var(--cd);font-size:.8em;cursor:pointer;user-select:none}#fa-app .fa-chip i{width:8px;height:8px;border-radius:50%;background:var(--mu)}#fa-app .fa-chip.ok i{background:var(--lg)}#fa-app .fa-chip.bad i{background:var(--sh)}#fa-app .fa-chip.off{opacity:.4}#fa-app .fa-chip small{color:var(--mu)}#fa-app .fa-diag{color:var(--wn);font-size:.82em;margin-bottom:8px}#fa-app .fa-bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#fa-app .fa-tabs{display:flex;gap:4px;background:var(--c2);padding:4px;border-radius:12px}#fa-app .fa-tabs button{border:0;background:transparent;color:var(--mu);padding:7px 12px}#fa-app .fa-tabs button.on{background:var(--cd);color:var(--ac);box-shadow:0 1px 3px rgba(0,0,0,.12)}#fa-app .fa-sp1{flex:1}#fa-app details.fa-set{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-bottom:12px}#fa-app details summary{cursor:pointer;font-weight:700}#fa-app .fa-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}#fa-app .fa-ctl label{display:flex;flex-direction:column;gap:4px;font-size:.75em;color:var(--mu);font-weight:600}#fa-app .fa-ctl input,#fa-app .fa-ctl select{width:100%;font-size:1.05em}#fa-app .fa-msg{font-size:.82em;color:var(--mu);margin:6px 0 12px}#fa-app .fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}#fa-app .fa-card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px;cursor:pointer;min-width:0}#fa-app .fa-card.top{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}#fa-app .fa-card:hover{border-color:var(--ac)}#fa-app .fa-ch{display:flex;justify-content:space-between;align-items:center}#fa-app .fa-rank{display:inline-block;background:var(--c2);color:var(--mu);font-size:.75em;font-weight:700;border-radius:6px;padding:2px 7px;margin-right:8px}#fa-app .fa-coin{font-size:1.35em;font-weight:800}#fa-app .fa-spv{text-align:right}#fa-app .fa-spv b{display:block;font-size:1.45em;color:var(--lg)}#fa-app .fa-spv small{color:var(--mu);font-size:.72em}#fa-app .fa-heat{height:5px;border-radius:4px;background:var(--c2);margin:10px 0 12px;overflow:hidden}#fa-app .fa-heat i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--lg))}#fa-app .fa-legs{display:grid;grid-template-columns:1fr 1fr;gap:10px}#fa-app .fa-lg{border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:2px;font-size:.82em;min-width:0}#fa-app .fa-lg.s{background:var(--shb)}#fa-app .fa-lg.l{background:var(--lgb)}#fa-app .fa-lg b{font-size:1.1em}#fa-app .fa-lab{font-weight:800;font-size:.8em}#fa-app .fa-lg.s .fa-lab{color:var(--sh)}#fa-app .fa-lg.l .fa-lab{color:var(--lg)}#fa-app .fa-lg span{color:var(--mu)}#fa-app .fa-soon{background:var(--wn);color:#fff;border-radius:5px;padding:1px 6px;margin-left:6px;font-size:.85em}#fa-app .fa-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--ln)}#fa-app .fa-st small{display:block;color:var(--mu);font-size:.68em;font-weight:600}#fa-app .fa-st b{font-size:.95em}#fa-app .fa-pos{color:var(--lg)}#fa-app .fa-neg{color:var(--sh)}#fa-app .fa-warn{color:var(--wn)}#fa-app .fa-more{margin-top:10px;font-size:.75em;color:var(--mu);text-align:center}#fa-app .fa-dd{margin-top:12px;overflow-x:auto}#fa-app table{width:100%;border-collapse:collapse;font-size:.82em}#fa-app th{color:var(--mu);text-align:left;padding:5px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}#fa-app td{padding:5px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}#fa-app .fa-empty{padding:34px;text-align:center;color:var(--mu);grid-column:1/-1}#fa-app .fa-note{font-size:.76em;color:var(--mu);margin-top:16px;border-top:1px solid var(--ln);padding-top:10px}@media (max-width:480px){#fa-app .fa-bd{padding:14px}#fa-app .fa-hd{padding:16px}#fa-app .fa-grid{grid-template-columns:1fr}#fa-app .fa-st{grid-template-columns:1fr 1fr}}</style><div id="fa-app"><div class="fa-hd"><div><h1>Funding Rate Arbitrage Scanner</h1><p>Highest funding spreads first. Short where funding is high, long where it is low, and collect the difference hedged.</p></div><div><span class="fa-upd" id="fa-upd">ready</span><button id="fa-theme" type="button">Dark / Light</button> <button id="fa-go" type="button" class="fa-go">Scan now</button></div></div><div class="fa-bd"><div class="fa-kpi" id="fa-kpi"></div><div class="fa-chips" id="fa-chips"></div><div class="fa-diag" id="fa-diag"></div><div class="fa-bar2"><div class="fa-tabs" id="fa-tabs"><button type="button" data-tab="all" class="on">All</button><button type="button" data-tab="pos">Net profit +</button><button type="button" data-tab="soon">Funding within 1h</button></div><span class="fa-sp1"></span><input id="fa-q" type="text" placeholder="Search coin (BTC, ETH)"><select id="fa-sort"><option value="sp">Sort: Spread / day</option><option value="net">Sort: Net profit</option><option value="vol">Sort: Volume</option><option value="coin">Sort: Coin A-Z</option></select></div><details class="fa-set"><summary>Settings and filters</summary><div class="fa-ctl"><label>Min spread (% / day)<input id="fa-minsp" type="number" step="0.01" value="0.05"></label><label>Min volume (million $)<input id="fa-minvol" type="number" step="0.5" value="2"></label><label>Holding days<input id="fa-days" type="number" step="1" value="3"></label><label>Taker fee (% per trade)<input id="fa-fee" type="number" step="0.01" value="0.05"></label><label>Capital ($)<input id="fa-cap" type="number" step="50" value="1000"></label><label>Leverage (x)<input id="fa-lev" type="number" step="1" value="3"></label><label>Auto refresh<select id="fa-auto"><option value="0">Off</option><option value="60" selected>Every 60 seconds</option><option value="180">Every 3 minutes</option></select></label><label>Proxy URL (for blocked exchanges)<input id="fa-proxy" type="text" placeholder="https://xxx.workers.dev"></label></div><p class="fa-msg" id="fa-liq"></p></details><div class="fa-msg" id="fa-msg">Press "Scan now" to start.</div><div class="fa-grid" id="fa-grid"></div><p class="fa-note">For information only, not financial advice. Funding rates change, and different margin on two exchanges means one side can be liquidated while the other stays open. Net profit counts trading fees only (4 trades), not slippage or transfer costs. Test with a small amount first.</p></div></div><div id="fa-log" style="font:12px/1.5 monospace;color:#888;padding:8px 4px;word-break:break-all">log: </div></div><script>var u0=document.getElementById('fa-upd');window.FAU=u0;window.falog=function(t){var l=document.getElementById('fa-log');if(l){l.appendChild(document.createTextNode(t+' | '))}};window.addEventListener('error',function(e){window.falog('ERR '+e.message+' @'+String(e.filename).slice(-25)+':'+e.lineno)});window.falog('small script ok');</script><script>(function(){function st(t){if(window.falog){window.falog(t)}}st('stage 1');var LT=String.fromCharCode(60),AMP=String.fromCharCode(38);var host=document.getElementById('fa-host');var RT=document;try{if(host.attachShadow){var sr=host.attachShadow({mode:'open'});var st0=host.querySelector('style');var ap0=host.querySelector('#fa-app');sr.appendChild(st0);sr.appendChild(ap0);RT=sr}}catch(e0){}var $=function(id){return RT.getElementById(id)};var app=$('fa-app');var TAB='all';st('stage 2');window.onerror=function(m){var o=$('fa-msg');if(o){o.textContent='JS error: '+m}};try{var sv=localStorage.getItem('fa_px');if(sv){$('fa-proxy').value=sv}}catch(e1){}function one(url){var c=new AbortController();var t=setTimeout(function(){c.abort()},14000);return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok){throw new Error('HTTP '+r.status)}return r.json()});}function getJ(url){var px=$('fa-proxy').value.replace(/\s/g,'');if(px===''){return one(url)}var via=px+(px.indexOf('?')>0?AMP:'?')+'url='+encodeURIComponent(url);return one(url).catch(function(){return one(via)});}function cut(s,suf){if(s.length>suf.length){if(s.slice(-suf.length)===suf){return s.slice(0,-suf.length)}}return ''}function num(x){var n=parseFloat(x);return isNaN(n)?0:n}function gridNext(ih){var p=ih*3600000;return Math.ceil((Date.now()+1000)/p)*p}
-function snapIh(h){var a=[0.5,1,2,3,4,6,8,12,24];for(var i=0;a.length>i;i++){if(0.02>Math.abs(h-a[i])){return a[i]}}return 0}
-function pool(list,n,fn){var res=[],i=0;function w(){if(i>=list.length){return Promise.resolve()}var k=i++;return Promise.resolve().then(function(){return fn(list[k],k)}).then(function(r){res[k]=r},function(){res[k]=null}).then(w)}var ws=[];for(var q=0;n>q;q++){ws.push(w())}return Promise.all(ws).then(function(){return res})}
-function cxCall(p){return getJ('https://api.coinex.com/v2/futures/'+p).then(function(j){if(!j||j.code!==0||!Array.isArray(j.data)){throw new Error('CoinEx '+(j&&j.message?j.message:'bad response'))}return j.data})}
-function cxAll(p){return cxCall(p).then(function(d){if(!d.length){throw new Error('empty')}return d}).catch(function(){return cxCall('market').then(function(ms){var nm=[];ms.forEach(function(m){if(m&&cut(String(m.market),'USDT')!==''){nm.push(m.market)}});var ch=[];for(var i=0;nm.length>i;i+=10){ch.push(nm.slice(i,i+10).join(','))}return pool(ch,6,function(c){return cxCall(p+'?market='+c)}).then(function(arr){var o=[];arr.forEach(function(x){if(x){o=o.concat(x)}});return o})})})}
-var BXC={};try{BXC=JSON.parse(localStorage.getItem('fa_bxih')||'{}')||{}}catch(e3){BXC={}}
-function bxSave(){try{localStorage.setItem('fa_bxih',JSON.stringify(BXC))}catch(e4){}}
-function bxIv(sym){return getJ('https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol='+sym+'&limit=3').then(function(j){var d=(j&&j.data)||[],t=[];d.forEach(function(r){var n=num(r.fundingTime);if(n>0){t.push(n)}});t.sort(function(a,b){return b-a});if(2>t.length){return 0}return snapIh((t[0]-t[1])/3600000)})}
-var EX=[{id:'binance',name:'Binance',run:function(){return Promise.all([getJ('https://fapi.binance.com/fapi/v1/premiumIndex'),getJ('https://fapi.binance.com/fapi/v1/ticker/24hr'),getJ('https://fapi.binance.com/fapi/v1/fundingInfo')]).then(function(a){var v={},iv={};a[1].forEach(function(x){v[x.symbol]=num(x.quoteVolume)});if(Array.isArray(a[2])){a[2].forEach(function(x){var h=num(x.fundingIntervalHours);if(h>0){iv[x.symbol]=h}})}var o=[];a[0].forEach(function(x){var c=cut(x.symbol,'USDT');if(c!==''){o.push({coin:c,rate:num(x.lastFundingRate),ih:iv[x.symbol]||8,next:num(x.nextFundingTime),price:num(x.markPrice),vol:v[x.symbol]||0})}});return o;});}},{id:'bybit',name:'Bybit',run:function(){return getJ('https://api.bybit.com/v5/market/tickers?category=linear').then(function(j){var o=[];j.result.list.forEach(function(x){var c=cut(x.symbol,'USDT');if(c!==''){if(x.fundingRate!==''){o.push({coin:c,rate:num(x.fundingRate),ih:num(x.fundingIntervalHour)||8,next:num(x.nextFundingTime),price:num(x.markPrice)||num(x.lastPrice),vol:num(x.turnover24h)})}}});return o;});}},{id:'gate',name:'Gate.io',run:function(){return Promise.all([getJ('https://api.gateio.ws/api/v4/futures/usdt/contracts'),getJ('https://api.gateio.ws/api/v4/futures/usdt/tickers')]).then(function(a){var v={};a[1].forEach(function(x){v[x.contract]=num(x.volume_24h_quote)});var o=[];a[0].forEach(function(x){var c=cut(x.name,'_USDT');if(c!==''){o.push({coin:c,rate:num(x.funding_rate),ih:(num(x.funding_interval)||28800)/3600,next:num(x.funding_next_apply)*1000,price:num(x.mark_price),vol:v[x.name]||0})}});return o;});}},{id:'mexc',name:'MEXC',run:function(){return Promise.all([getJ('https://contract.mexc.com/api/v1/contract/funding_rate'),getJ('https://contract.mexc.com/api/v1/contract/ticker')]).then(function(a){var v={},p={};a[1].data.forEach(function(x){v[x.symbol]=num(x.amount24);p[x.symbol]=num(x.lastPrice)});var o=[];a[0].data.forEach(function(x){var c=cut(x.symbol,'_USDT');if(c!==''){o.push({coin:c,rate:num(x.fundingRate),ih:num(x.collectCycle)||8,next:num(x.nextSettleTime),price:p[x.symbol]||0,vol:v[x.symbol]||0})}});return o;});}},{id:'okx',name:'OKX',run:function(){return Promise.all([getJ('https://www.okx.com/api/v5/public/funding-rate?instId=ANY'),getJ('https://www.okx.com/api/v5/market/tickers?instType=SWAP')]).then(function(a){var p={},v={};a[1].data.forEach(function(x){p[x.instId]=num(x.last);v[x.instId]=num(x.volCcy24h)*num(x.last)});var o=[];a[0].data.forEach(function(x){var c=cut(x.instId,'-USDT-SWAP');if(c!==''){var ih=(num(x.nextFundingTime)-num(x.fundingTime))/3600000;o.push({coin:c,rate:num(x.fundingRate),ih:ih>0?ih:8,next:num(x.fundingTime),price:p[x.instId]||0,vol:v[x.instId]||0})}});return o;});}},{id:'kucoin',name:'KuCoin',run:function(){return getJ('https://api-futures.kucoin.com/api/v1/contracts/active').then(function(j){var o=[];j.data.forEach(function(x){if(cut(x.symbol,'USDTM')!==''){var c=x.baseCurrency==='XBT'?'BTC':x.baseCurrency;var g=num(x.fundingRateGranularity)/3600000;o.push({coin:c,rate:num(x.fundingFeeRate),ih:g>0?g:8,next:Date.now()+num(x.nextFundingRateTime),price:num(x.markPrice),vol:num(x.turnoverOf24h)})}});return o;});}},{id:'bingx',name:'BingX',run:function(){return Promise.all([getJ('https://open-api.bingx.com/openApi/swap/v2/quote/premiumIndex'),getJ('https://open-api.bingx.com/openApi/swap/v2/quote/ticker')]).then(function(a){var v={};a[1].data.forEach(function(x){v[x.symbol]=num(x.quoteVolume)});var now=Date.now(),minV=val('fa-minvol')*1e6,list=[],need=[];a[0].data.forEach(function(x){var c=cut(x.symbol,'-USDT');if(c==='')return;var nx=num(x.nextFundingTime),h=num(x.fundingIntervalHours)||num(x.fundingIntervalHour),ch=BXC[x.symbol];if(!(h>0)&&ch&&1800000>now-ch.t&&((nx-now)/3600000)<=ch.h+0.02){h=ch.h}list.push({x:x,c:c,h:h,nx:nx});if(!(h>0)&&(v[x.symbol]||0)>=minV){need.push(x.symbol)}});var t0=Date.now();return pool(need,10,function(sym){if(Date.now()-t0>12000){return 0}return bxIv(sym).then(function(h){if(h>0){BXC[sym]={h:h,t:Date.now()}}return h})}).then(function(r){var ok=0;r.forEach(function(h){if(h>0){ok++}});if(need.length>0&&ok===0&&Object.keys(BXC).length===0){throw new Error('BingX interval lookup failed')}bxSave();var o=[];list.forEach(function(e){var h=e.h;if(!(h>0)){var ch=BXC[e.x.symbol];if(ch&&((e.nx-now)/3600000)<=ch.h+0.02){h=ch.h}}if(!(h>0)){return}o.push({coin:e.c,rate:num(e.x.lastFundingRate),ih:h,next:e.nx,price:num(e.x.markPrice),vol:v[e.x.symbol]||0})});return o;});});}},{id:'coinex',name:'CoinEx',run:function(){return Promise.all([cxAll('funding-rate'),cxAll('ticker')]).then(function(a){var v={},p={};a[1].forEach(function(x){v[x.market]=num(x.value);p[x.market]=num(x.mark_price)||num(x.last)});var o=[];a[0].forEach(function(x){var c=cut(String(x.market),'USDT');if(c===''){return}var nx=num(x.next_funding_time),lt=num(x.latest_funding_time),ih=lt>0&&nx>lt?snapIh((nx-lt)/3600000):0;var r=(x.next_funding_rate!==undefined&&x.next_funding_rate!==null&&x.next_funding_rate!=='')?num(x.next_funding_rate):num(x.latest_funding_rate);o.push({coin:c,rate:r,ih:ih||8,next:nx>0?nx:gridNext(ih||8),price:num(x.mark_price)||p[x.market]||0,vol:v[x.market]||0})});return o;});}},{id:'bitget',name:'Bitget',run:function(){return Promise.all([getJ('https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES'),getJ('https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES').catch(function(){return null}),getJ('https://api.bitget.com/api/v2/mix/market/current-fund-rate?productType=USDT-FUTURES').catch(function(){return null})]).then(function(a){var fi={},cf={};if(a[1]&&Array.isArray(a[1].data)){a[1].data.forEach(function(x){var h=num(x.fundInterval);if(h>0){fi[x.symbol]=h}})}if(a[2]&&Array.isArray(a[2].data)){a[2].data.forEach(function(x){cf[x.symbol]=x})}if(Object.keys(fi).length===0&&Object.keys(cf).length===0){throw new Error('Bitget interval unavailable')}var o=[];a[0].data.forEach(function(x){var c=cut(x.symbol,'USDT');if(c==='')return;if(x.fundingRate===''){return}var f=cf[x.symbol],ih=(f&&num(f.fundingRateInterval))||fi[x.symbol]||0;if(!(ih>0)){return}var nx=f?num(f.nextUpdate):0;o.push({coin:c,rate:(f&&f.fundingRate!==''&&f.fundingRate!==undefined)?num(f.fundingRate):num(x.fundingRate),ih:ih,next:nx>0?nx:gridNext(ih),price:num(x.markPrice)||num(x.lastPr),vol:num(x.usdtVolume)})});return o;});}}];st('stage 3');var DATA={},STAT={},OFF={},OPEN={},timer=null,busy=false;function fmtP(x,d){return (x>=0?'+':'')+x.toFixed(d)+'%'}function fmtM(x){if(x>=1e9){return (x/1e9).toFixed(1)+'B'}if(x>=1e6){return (x/1e6).toFixed(1)+'M'}if(x>=1e3){return (x/1e3).toFixed(0)+'K'}return x.toFixed(0)}function left(ms){return Math.floor((ms-Date.now())/1000)}function fmtCD(ms){if(!(ms>0)){return '--'}var s=left(ms);if(0>=s){return 'now'}var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;if(h>0){return h+'h '+m+'m'}return m+'m '+(10>r?'0':'')+r+'s';}function pkt(ms){if(!(ms>0)){return 'time n/a'}return new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'})+' PKT'}function safe(s){return String(s).replace(/[^A-Za-z0-9]/g,'')}function val(id){var n=parseFloat($(id).value);return isNaN(n)?0:n}function isSoon(x){if(!(x.next>0)){return false}var q=left(x.next);if(0>=q){return false}return 3600>q}function drawChips(){var h='';EX.forEach(function(e){var st=STAT[e.id],cls='fa-chip',ex='';if(st){cls+=st.ok?' ok':' bad';ex=st.ok?''+LT+'small>'+st.n+''+LT+'/small>':''+LT+'small>failed'+LT+'/small>'}if(OFF[e.id]){cls+=' off'}h+=''+LT+'span class="'+cls+'" data-ex="'+e.id+'" role="button" tabindex="0">'+LT+'i>'+LT+'/i>'+e.name+' '+ex+''+LT+'/span>';});$('fa-chips').innerHTML=h;var d=[];EX.forEach(function(e){var st=STAT[e.id];if(st){if(!st.ok){d.push(e.name+': '+safe(st.err).slice(0,40)+(st.err.indexOf('fetch')>=0?' (blocked by CORS or network - add a Proxy URL in Settings)':''))}}});$('fa-diag').textContent=d.join('  |  ');}function build(){var by={};EX.forEach(function(e){if(OFF[e.id]){return}(DATA[e.id]||[]).forEach(function(x){if(!isFinite(x.rate)){return}if(!(x.price>0)){return}(by[x.coin]=by[x.coin]||[]).push({ex:e.name,rate:x.rate*100,ih:x.ih,next:x.next,price:x.price,vol:x.vol,daily:x.rate*(24/x.ih)*100});});});var q=$('fa-q').value.toUpperCase().replace(/[^A-Z0-9]/g,'');var minSp=val('fa-minsp'),minVol=val('fa-minvol')*1e6,days=Math.max(1,val('fa-days')),fee=val('fa-fee'),cap=val('fa-cap');var rows=[],scanned=0;Object.keys(by).forEach(function(c){scanned++;if(q!==''){if(0>c.indexOf(q)){return}}var L=by[c].filter(function(x){return x.vol>=minVol});if(2>L.length){return}L.sort(function(a,b){return b.daily-a.daily});var s=L[0],l=L[L.length-1];var gap=(s.price-l.price)/l.price*100;if(Math.abs(gap)>25){return}var sp=s.daily-l.daily;if(minSp>sp){return}var cost=fee*4,net=sp*days-cost;rows.push({coin:c,s:s,l:l,all:L,sp:sp,net:net,gap:gap,vol:Math.min(s.vol,l.vol),perDay:cap/2*sp/100,total:cap/2*net/100});});if(TAB==='soon'){rows=rows.filter(function(r){return isSoon(r.s)||isSoon(r.l)})}if(TAB==='pos'){rows=rows.filter(function(r){return r.net>0})}var k=$('fa-sort').value;rows.sort(function(a,b){if(k==='net'){return b.net-a.net}if(k==='vol'){return b.vol-a.vol}if(k==='coin'){return a.coin>b.coin?1:-1}return b.sp-a.sp;});return {rows:rows,scanned:scanned};}function leg(x,label){var soon=isSoon(x)?''+LT+'em class="fa-soon">SOON'+LT+'/em>':'';return ''+LT+'small class="fa-lab">'+label+soon+''+LT+'/small>'+LT+'b>'+x.ex+''+LT+'/b>'+LT+'span>Rate '+fmtP(x.rate,4)+' / '+x.ih+'h'+LT+'/span>'+LT+'span>Funding in '+LT+'b class="fa-cd" data-t="'+x.next+'">'+fmtCD(x.next)+''+LT+'/b>'+LT+'/span>'+LT+'span>'+pkt(x.next)+''+LT+'/span>';}function detail(r){var h=''+LT+'table>'+LT+'tr>'+LT+'th>Exchange'+LT+'/th>'+LT+'th>Rate'+LT+'/th>'+LT+'th>Per day'+LT+'/th>'+LT+'th>Price'+LT+'/th>'+LT+'th>Volume'+LT+'/th>'+LT+'th>Next funding'+LT+'/th>'+LT+'th>'+LT+'/th>'+LT+'/tr>';r.all.forEach(function(x,i){var tg=i===0?'SHORT':(i===r.all.length-1?'LONG':'');h+=''+LT+'tr>'+LT+'td>'+LT+'b>'+x.ex+''+LT+'/b>'+LT+'/td>'+LT+'td>'+fmtP(x.rate,4)+' / '+x.ih+'h'+LT+'/td>'+LT+'td class="'+(x.daily>=0?'fa-pos':'fa-neg')+'">'+fmtP(x.daily,3)+''+LT+'/td>'+LT+'td>'+x.price+''+LT+'/td>'+LT+'td>'+fmtM(x.vol)+'$'+LT+'/td>'+LT+'td>'+LT+'b class="fa-cd" data-t="'+x.next+'">'+fmtCD(x.next)+''+LT+'/b>'+LT+'/td>'+LT+'td>'+tg+''+LT+'/td>'+LT+'/tr>';});return h+''+LT+'/table>'+LT+'p class="fa-msg">Open both positions before the earliest funding time to collect funding on both sides. Funding is paid to the side the rate favours.'+LT+'/p>';}function render(){var lev=Math.max(1,val('fa-lev'));$('fa-liq').textContent='At '+lev+'x leverage each leg can be liquidated after roughly a '+Math.max(0,100/lev-0.6).toFixed(1)+'% price move (estimate). If one side is liquidated the hedge is gone.';var b=build(),rows=b.rows;var on=EX.filter(function(e){return STAT[e.id]?STAT[e.id].ok:false}).length;var mx=0,bn=0;rows.forEach(function(r){if(r.sp>mx){mx=r.sp}if(r.net>bn){bn=r.net}});$('fa-kpi').innerHTML=''+LT+'div class="fa-k">'+LT+'small>Exchanges online'+LT+'/small>'+LT+'b>'+on+' / '+EX.length+''+LT+'/b>'+LT+'/div>'+LT+'div class="fa-k">'+LT+'small>Coins scanned'+LT+'/small>'+LT+'b>'+b.scanned+''+LT+'/b>'+LT+'/div>'+LT+'div class="fa-k">'+LT+'small>Opportunities'+LT+'/small>'+LT+'b>'+rows.length+''+LT+'/b>'+LT+'/div>'+LT+'div class="fa-k">'+LT+'small>Best spread'+LT+'/small>'+LT+'b class="fa-pos">'+(rows.length?fmtP(mx,3)+' /day':'--')+''+LT+'/b>'+LT+'/div>'+LT+'div class="fa-k">'+LT+'small>Best net ('+val('fa-days')+'d)'+LT+'/small>'+LT+'b class="'+(bn>0?'fa-pos':'')+'">'+fmtP(bn,2)+''+LT+'/b>'+LT+'/div>';if(!rows.length){$('fa-grid').innerHTML=''+LT+'div class="fa-empty">No opportunities match your filters yet. Wait for the scan or lower Min spread / Min volume.'+LT+'/div>';return}var h='';rows.slice(0,120).forEach(function(r,i){var c=safe(r.coin),nc=r.net>0?'fa-pos':'fa-neg',gc=r.gap>=0?'fa-pos':'fa-warn';h+=''+LT+'div class="fa-card'+(3>i?' top':'')+'" data-c="'+c+'">'+LT+'div class="fa-ch">'+LT+'div>'+LT+'span class="fa-rank">#'+(i+1)+''+LT+'/span>'+LT+'span class="fa-coin">'+c+''+LT+'/span>'+LT+'/div>'+LT+'div class="fa-spv">'+LT+'b>'+fmtP(r.sp,3)+''+LT+'/b>'+LT+'small>spread per day, about '+fmtP(r.sp*30,1)+' / month'+LT+'/small>'+LT+'/div>'+LT+'/div>'+''+LT+'div class="fa-heat">'+LT+'i style="width:'+Math.max(4,Math.round(r.sp/mx*100))+'%">'+LT+'/i>'+LT+'/div>'+''+LT+'div class="fa-legs">'+LT+'div class="fa-lg s">'+leg(r.s,'SHORT')+''+LT+'/div>'+LT+'div class="fa-lg l">'+leg(r.l,'LONG')+''+LT+'/div>'+LT+'/div>'+''+LT+'div class="fa-st">'+LT+'div>'+LT+'small>Net ('+val('fa-days')+'d)'+LT+'/small>'+LT+'b class="'+nc+'">'+fmtP(r.net,2)+''+LT+'/b>'+LT+'/div>'+LT+'div>'+LT+'small>Profit / day'+LT+'/small>'+LT+'b>$'+r.perDay.toFixed(2)+''+LT+'/b>'+LT+'/div>'+LT+'div>'+LT+'small>Price gap'+LT+'/small>'+LT+'b class="'+gc+'">'+fmtP(r.gap,2)+''+LT+'/b>'+LT+'/div>'+LT+'div>'+LT+'small>Volume'+LT+'/small>'+LT+'b>'+fmtM(r.vol)+'$'+LT+'/b>'+LT+'/div>'+LT+'/div>'+(OPEN[c]?''+LT+'div class="fa-dd">'+detail(r)+''+LT+'/div>':''+LT+'div class="fa-more">Tap for all exchanges'+LT+'/div>')+''+LT+'/div>';});$('fa-grid').innerHTML=h;}function up(t,attr){while(t){if(t.getAttribute){if(t.getAttribute(attr)){return t}}t=t.parentNode}return null}$('fa-chips').addEventListener('click',function(ev){var t=up(ev.target,'data-ex');if(!t){return}var id=t.getAttribute('data-ex');OFF[id]=!OFF[id];drawChips();render()});$('fa-grid').addEventListener('click',function(ev){var t=up(ev.target,'data-c');if(!t){return}var c=t.getAttribute('data-c');OPEN[c]=!OPEN[c];render()});$('fa-tabs').addEventListener('click',function(ev){var t=up(ev.target,'data-tab');if(!t){return}TAB=t.getAttribute('data-tab');var bs=$('fa-tabs').getElementsByTagName('button');for(var i=0;bs.length>i;i++){bs[i].className=bs[i].getAttribute('data-tab')===TAB?'on':''}render()});function scan(){if(busy){return}busy=true;$('fa-msg').textContent='Loading data...';try{localStorage.setItem('fa_px',$('fa-proxy').value)}catch(e2){}var jobs=EX.map(function(e){return Promise.resolve().then(function(){return e.run()}).then(function(arr){DATA[e.id]=arr;STAT[e.id]={ok:true,n:arr.length};drawChips();}).catch(function(err){DATA[e.id]=[];STAT[e.id]={ok:false,n:0,err:String(err.message||err)};drawChips();});});Promise.all(jobs).then(function(){busy=false;drawChips();render();$('fa-msg').textContent='Tap an exchange chip to include or exclude it. Tap a card to see every exchange for that coin.';$('fa-upd').textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi'})+' PKT';});}function setAuto(){if(timer){clearInterval(timer);timer=null}var s=parseInt($('fa-auto').value,10);if(s>0){timer=setInterval(scan,s*1000)}}setInterval(function(){var els=app.getElementsByClassName('fa-cd');for(var i=0;els.length>i;i++){els[i].textContent=fmtCD(num(els[i].getAttribute('data-t')))}},1000);$('fa-go').addEventListener('click',scan);$('fa-auto').addEventListener('change',setAuto);['fa-lev','fa-q','fa-minsp','fa-minvol','fa-days','fa-fee','fa-cap','fa-sort'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render)});$('fa-theme').addEventListener('click',function(){app.classList.toggle('fa-dark')});st('stage 4');drawChips();setAuto();render();st('stage 5');scan();})();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funding Rate Arbitrage Scanner</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #f4f6fb; }
+    body { padding: 10px; }
+  </style>
+</head>
+<body>
+<div id="fa-host">
+  <style>
+    :host { all: initial; display: block; }
+    #fa-app {
+      --bg: #f4f6fb; --cd: #fff; --c2: #eef1f8; --ln: #dfe4ef;
+      --tx: #15203b; --mu: #5d6b88; --lg: #0c9d62; --sh: #e03a4e;
+      --ac: #5b4bdb; --wn: #c77d0a; --lgb: #e5f7ee; --shb: #fdeaec;
+      max-width: 1240px; margin: 0 auto; padding: 0; background: var(--bg);
+      color: var(--tx); border-radius: 14px; overflow: hidden;
+      line-height: 1.45; text-align: left; font-size: 15px;
+    }
+    #fa-app.fa-dark {
+      --bg: #0e1424; --cd: #161e33; --c2: #1c2640; --ln: #27324f;
+      --tx: #e8edf8; --mu: #93a1c0; --lg: #2ad08a; --sh: #ff6577;
+      --ac: #8b7dff; --wn: #f0b44c; --lgb: #12342c; --shb: #3a1c26;
+    }
+    #fa-app, #fa-app * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-style: normal;
+    }
+    #fa-app p, #fa-app h1, #fa-app h2 { margin: 0; padding: 0; border: 0; }
+    #fa-app .fa-hd {
+      background: linear-gradient(120deg, #3b2fb8, #6a4df0 60%, #8a6cff);
+      color: #fff; padding: 22px 22px 18px; display: flex; flex-wrap: wrap;
+      gap: 14px; justify-content: space-between; align-items: center;
+    }
+    #fa-app .fa-hd h1 { font-size: 1.5em; font-weight: 800; color: #fff; }
+    #fa-app .fa-hd p { opacity: .85; font-size: .88em; margin-top: 3px; color: #fff; }
+    #fa-app .fa-bd { padding: 18px 22px 22px; }
+    #fa-app button, #fa-app select, #fa-app input {
+      font-size: .95em; color: var(--tx); background: var(--cd);
+      border: 1px solid var(--ln); border-radius: 10px; padding: 9px 12px; margin: 0;
+    }
+    #fa-app button { cursor: pointer; font-weight: 600; }
+    #fa-app .fa-hd button {
+      background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.3);
+    }
+    #fa-app .fa-hd .fa-go { background: #fff; color: #3b2fb8; border-color: #fff; }
+    #fa-app :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+    #fa-app .fa-upd { font-size: .8em; opacity: .9; margin-right: 6px; }
+    #fa-app .fa-kpi {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    #fa-app .fa-k {
+      background: var(--cd); border: 1px solid var(--ln);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    #fa-app .fa-k small { display: block; color: var(--mu); font-size: .74em; font-weight: 600; }
+    #fa-app .fa-k b { font-size: 1.4em; }
+    #fa-app .fa-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    #fa-app .fa-chip {
+      display: flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 99px; border: 1px solid var(--ln); background: var(--cd);
+      font-size: .8em; cursor: pointer; user-select: none;
+    }
+    #fa-app .fa-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mu); }
+    #fa-app .fa-chip.ok i { background: var(--lg); }
+    #fa-app .fa-chip.bad i { background: var(--sh); }
+    #fa-app .fa-chip.off { opacity: .4; }
+    #fa-app .fa-chip small { color: var(--mu); }
+    #fa-app .fa-diag { color: var(--wn); font-size: .82em; margin-bottom: 8px; }
+    #fa-app .fa-bar2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    #fa-app .fa-tabs {
+      display: flex; gap: 4px; background: var(--c2); padding: 4px; border-radius: 12px;
+    }
+    #fa-app .fa-tabs button { border: 0; background: transparent; color: var(--mu); padding: 7px 12px; }
+    #fa-app .fa-tabs button.on {
+      background: var(--cd); color: var(--ac); box-shadow: 0 1px 3px rgba(0,0,0,.12);
+    }
+    #fa-app .fa-sp1 { flex: 1; }
+    #fa-app details.fa-set {
+      background: var(--cd); border: 1px solid var(--ln);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    #fa-app details summary { cursor: pointer; font-weight: 700; }
+    #fa-app .fa-ctl {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin-top: 12px;
+    }
+    #fa-app .fa-ctl label {
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: .75em; color: var(--mu); font-weight: 600;
+    }
+    #fa-app .fa-ctl input, #fa-app .fa-ctl select { width: 100%; font-size: 1.05em; }
+    #fa-app .fa-msg { font-size: .82em; color: var(--mu); margin: 6px 0 12px; }
+    #fa-app .fa-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
+    }
+    #fa-app .fa-card {
+      background: var(--cd); border: 1px solid var(--ln);
+      border-radius: 16px; padding: 16px; cursor: pointer; min-width: 0;
+    }
+    #fa-app .fa-card.top { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
+    #fa-app .fa-card:hover { border-color: var(--ac); }
+    #fa-app .fa-ch { display: flex; justify-content: space-between; align-items: center; }
+    #fa-app .fa-rank {
+      display: inline-block; background: var(--c2); color: var(--mu);
+      font-size: .75em; font-weight: 700; border-radius: 6px; padding: 2px 7px; margin-right: 8px;
+    }
+    #fa-app .fa-coin { font-size: 1.35em; font-weight: 800; }
+    #fa-app .fa-spv { text-align: right; }
+    #fa-app .fa-spv b { display: block; font-size: 1.45em; color: var(--lg); }
+    #fa-app .fa-spv small { color: var(--mu); font-size: .72em; }
+    #fa-app .fa-heat {
+      height: 5px; border-radius: 4px; background: var(--c2);
+      margin: 10px 0 12px; overflow: hidden;
+    }
+    #fa-app .fa-heat i {
+      display: block; height: 100%; background: linear-gradient(90deg, var(--ac), var(--lg));
+    }
+    #fa-app .fa-legs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #fa-app .fa-lg {
+      border-radius: 12px; padding: 10px 11px; display: flex;
+      flex-direction: column; gap: 2px; font-size: .82em; min-width: 0;
+    }
+    #fa-app .fa-lg.s { background: var(--shb); }
+    #fa-app .fa-lg.l { background: var(--lgb); }
+    #fa-app .fa-lg b { font-size: 1.1em; }
+    #fa-app .fa-lab { font-weight: 800; font-size: .8em; }
+    #fa-app .fa-lg.s .fa-lab { color: var(--sh); }
+    #fa-app .fa-lg.l .fa-lab { color: var(--lg); }
+    #fa-app .fa-lg span { color: var(--mu); }
+    #fa-app .fa-soon {
+      background: var(--wn); color: #fff; border-radius: 5px;
+      padding: 1px 6px; margin-left: 6px; font-size: .85em;
+    }
+    #fa-app .fa-st {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--ln);
+    }
+    #fa-app .fa-st small { display: block; color: var(--mu); font-size: .68em; font-weight: 600; }
+    #fa-app .fa-st b { font-size: .95em; }
+    #fa-app .fa-pos { color: var(--lg); }
+    #fa-app .fa-neg { color: var(--sh); }
+    #fa-app .fa-warn { color: var(--wn); }
+    #fa-app .fa-more { margin-top: 10px; font-size: .75em; color: var(--mu); text-align: center; }
+    #fa-app .fa-dd { margin-top: 12px; overflow-x: auto; }
+    #fa-app table { width: 100%; border-collapse: collapse; font-size: .82em; }
+    #fa-app th {
+      color: var(--mu); text-align: left; padding: 5px 6px;
+      border-bottom: 1px solid var(--ln); white-space: nowrap;
+    }
+    #fa-app td { padding: 5px 6px; border-bottom: 1px solid var(--ln); white-space: nowrap; }
+    #fa-app .fa-empty { padding: 34px; text-align: center; color: var(--mu); grid-column: 1 / -1; }
+    #fa-app .fa-note {
+      font-size: .76em; color: var(--mu); margin-top: 16px;
+      border-top: 1px solid var(--ln); padding-top: 10px;
+    }
+    @media (max-width: 480px) {
+      #fa-app .fa-bd { padding: 14px; }
+      #fa-app .fa-hd { padding: 16px; }
+      #fa-app .fa-grid { grid-template-columns: 1fr; }
+      #fa-app .fa-st { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+
+  <div id="fa-app">
+    <div class="fa-hd">
+      <div>
+        <h1>Funding Rate Arbitrage Scanner</h1>
+        <p>Highest funding spreads first. Short where funding is high, long where it is low, and collect the difference hedged.</p>
+      </div>
+      <div>
+        <span class="fa-upd" id="fa-upd">ready</span>
+        <button id="fa-theme" type="button">Dark / Light</button>
+        <button id="fa-go" type="button" class="fa-go">Scan now</button>
+      </div>
+    </div>
+    <div class="fa-bd">
+      <div class="fa-kpi" id="fa-kpi"></div>
+      <div class="fa-chips" id="fa-chips"></div>
+      <div class="fa-diag" id="fa-diag"></div>
+      <div class="fa-bar2">
+        <div class="fa-tabs" id="fa-tabs">
+          <button type="button" data-tab="all" class="on">All</button>
+          <button type="button" data-tab="pos">Net profit +</button>
+          <button type="button" data-tab="soon">Funding within 1h</button>
+        </div>
+        <span class="fa-sp1"></span>
+        <input id="fa-q" type="text" placeholder="Search coin (BTC, ETH)">
+        <select id="fa-sort">
+          <option value="sp">Sort: Spread / day</option>
+          <option value="net">Sort: Net profit</option>
+          <option value="vol">Sort: Volume</option>
+          <option value="coin">Sort: Coin A-Z</option>
+        </select>
+      </div>
+      <details class="fa-set">
+        <summary>Settings and filters</summary>
+        <div class="fa-ctl">
+          <label>Min spread (% / day)<input id="fa-minsp" type="number" step="0.01" value="0.05"></label>
+          <label>Min volume (million $)<input id="fa-minvol" type="number" step="0.5" value="2"></label>
+          <label>Holding days<input id="fa-days" type="number" step="1" value="3"></label>
+          <label>Taker fee (% per trade)<input id="fa-fee" type="number" step="0.01" value="0.05"></label>
+          <label>Capital ($)<input id="fa-cap" type="number" step="50" value="1000"></label>
+          <label>Leverage (x)<input id="fa-lev" type="number" step="1" value="3"></label>
+          <label>Auto refresh
+            <select id="fa-auto">
+              <option value="0">Off</option>
+              <option value="60" selected>Every 60 seconds</option>
+              <option value="180">Every 3 minutes</option>
+            </select>
+          </label>
+          <label>Proxy URL (for blocked exchanges)<input id="fa-proxy" type="text" placeholder="https://xxx.trycloudflare.com"></label>
+        </div>
+        <p class="fa-msg" id="fa-liq"></p>
+      </details>
+      <div class="fa-msg" id="fa-msg">Press "Scan now" to start.</div>
+      <div class="fa-grid" id="fa-grid"></div>
+      <p class="fa-note">For information only, not financial advice. Funding rates change, and different margin on two exchanges means one side can be liquidated while the other stays open. Net profit counts trading fees only (4 trades), not slippage or transfer costs. Test with a small amount first.</p>
+    </div>
+  </div>
+</div>
+
+<div id="fa-log" style="font:12px/1.5 monospace;color:#888;padding:8px 4px;word-break:break-all">log: </div>
+
+<script>
+window.falog = function(t) {
+  try {
+    var l = document.getElementById('fa-log');
+    if (l) l.appendChild(document.createTextNode(t + ' | '));
+  } catch (e) {}
+};
+window.addEventListener('error', function(e) {
+  window.falog('ERR ' + (e.message || e) + ' @' + String(e.filename || '').slice(-25) + ':' + (e.lineno || 0));
+});
+window.falog('small script ok');
+</script>
+
+<script>
+(function() {
+  function st(t) { window.falog(t); }
+  st('stage 1');
+
+  var host = document.getElementById('fa-host');
+  var RT = document;
+  try {
+    if (host && host.attachShadow) {
+      var sr = host.attachShadow({ mode: 'open' });
+      var styles = host.querySelectorAll('style');
+      for (var i = 0; i < styles.length; i++) sr.appendChild(styles[i]);
+      var appEl = host.querySelector('#fa-app');
+      if (appEl) {
+        sr.appendChild(appEl);
+        RT = sr;
+      }
+    }
+  } catch (e0) {
+    st('shadow fallback');
+  }
+
+  function $(id) { return RT.getElementById(id); }
+  var app = $('fa-app');
+  var TAB = 'all';
+  st('stage 2');
+
+  function safeGetStorage(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function safeSetStorage(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  var sv = safeGetStorage('fa_px');
+  if (sv && $('fa-proxy')) $('fa-proxy').value = sv;
+
+  function one(url) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timerId = setTimeout(function() { if (ctrl) ctrl.abort(); }, 14000);
+    var opts = ctrl ? { signal: ctrl.signal } : {};
+    return fetch(url, opts).then(function(r) {
+      clearTimeout(timerId);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }, function(err) {
+      clearTimeout(timerId);
+      throw err;
+    });
+  }
+
+  function getJ(url) {
+    var pxEl = $('fa-proxy');
+    var px = pxEl ? pxEl.value.replace(/\s+/g, '').replace(/\/+$/, '') : '';
+    if (!px) return one(url);
+    var sep = px.indexOf('?') >= 0 ? '&' : '?';
+    var via = px + sep + 'url=' + encodeURIComponent(url);
+    return one(via).catch(function() { return one(url); });
+  }
+
+  function cut(s, suf) {
+    s = String(s || '');
+    if (s.length > suf.length && s.slice(-suf.length) === suf) {
+      return s.slice(0, -suf.length);
+    }
+    return '';
+  }
+
+  function num(x) {
+    var n = parseFloat(x);
+    return isFinite(n) ? n : 0;
+  }
+
+  function gridNext(ih) {
+    var p = ih * 3600000;
+    return Math.ceil((Date.now() + 1000) / p) * p;
+  }
+
+  function snapIh(h) {
+    var a = [0.5, 1, 2, 3, 4, 6, 8, 12, 24];
+    for (var i = 0; i < a.length; i++) {
+      if (Math.abs(h - a[i]) < 0.02) return a[i];
+    }
+    return 0;
+  }
+
+  function pool(list, n, fn) {
+    var res = [], idx = 0;
+    function w() {
+      if (idx >= list.length) return Promise.resolve();
+      var k = idx++;
+      return Promise.resolve().then(function() { return fn(list[k], k); })
+        .then(function(r) { res[k] = r; }, function() { res[k] = null; })
+        .then(w);
+    }
+    var ws = [];
+    for (var q = 0; q < n; q++) ws.push(w());
+    return Promise.all(ws).then(function() { return res; });
+  }
+
+  function cxCall(p) {
+    return getJ('https://api.coinex.com/v2/futures/' + p).then(function(j) {
+      if (!j || j.code !== 0 || !Array.isArray(j.data)) {
+        throw new Error('CoinEx ' + (j && j.message ? j.message : 'bad response'));
+      }
+      return j.data;
+    });
+  }
+
+  function cxAll(p) {
+    return cxCall(p).then(function(d) {
+      if (d && d.length) return d;
+      throw new Error('empty');
+    }).catch(function() {
+      return cxCall('market').then(function(ms) {
+        var nm = [];
+        ms.forEach(function(m) {
+          if (m && cut(m.market, 'USDT') !== '') nm.push(m.market);
+        });
+        var ch = [];
+        for (var i = 0; i < nm.length; i += 10) ch.push(nm.slice(i, i + 10).join(','));
+        return pool(ch, 6, function(c) { return cxCall(p + '?market=' + c); }).then(function(arr) {
+          var o = [];
+          arr.forEach(function(x) { if (x) o = o.concat(x); });
+          return o;
+        });
+      });
+    });
+  }
+
+  var BXC = {};
+  try { BXC = JSON.parse(safeGetStorage('fa_bxih') || '{}') || {}; } catch (e3) { BXC = {}; }
+  function bxSave() { safeSetStorage('fa_bxih', JSON.stringify(BXC)); }
+
+  function bxIv(sym) {
+    return getJ('https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol=' + encodeURIComponent(sym) + '&limit=3')
+      .then(function(j) {
+        var d = (j && j.data) || [], t = [];
+        d.forEach(function(r) { var n = num(r.fundingTime); if (n > 0) t.push(n); });
+        t.sort(function(a, b) { return b - a; });
+        if (t.length < 2) return 0;
+        return snapIh((t[0] - t[1]) / 3600000);
+      });
+  }
+
+  var EX = [
+    {
+      id: 'binance', name: 'Binance',
+      run: function() {
+        return Promise.all([
+          getJ('https://fapi.binance.com/fapi/v1/premiumIndex'),
+          getJ('https://fapi.binance.com/fapi/v1/ticker/24hr'),
+          getJ('https://fapi.binance.com/fapi/v1/fundingInfo')
+        ]).then(function(a) {
+          var v = {}, iv = {};
+          (a[1] || []).forEach(function(x) { v[x.symbol] = num(x.quoteVolume); });
+          if (Array.isArray(a[2])) {
+            a[2].forEach(function(x) {
+              var h = num(x.fundingIntervalHours);
+              if (h > 0) iv[x.symbol] = h;
+            });
+          }
+          var o = [];
+          (a[0] || []).forEach(function(x) {
+            var c = cut(x.symbol, 'USDT');
+            if (c !== '') {
+              o.push({
+                coin: c, rate: num(x.lastFundingRate), ih: iv[x.symbol] || 8,
+                next: num(x.nextFundingTime), price: num(x.markPrice), vol: v[x.symbol] || 0
+              });
+            }
+          });
+          return o;
+        });
+      }
+    },
+    {
+      id: 'bybit', name: 'Bybit',
+      run: function() {
+        return getJ('https://api.bybit.com/v5/market/tickers?category=linear').then(function(j) {
+          var o = [];
+          var list = (j && j.result && j.result.list) || [];
+          list.forEach(function(x) {
+            var c = cut(x.symbol, 'USDT');
+            if (c !== '' && x.fundingRate !== '' && x.fundingRate !== undefined) {
+              o.push({
+                coin: c, rate: num(x.fundingRate), ih: num(x.fundingIntervalHour) || 8,
+                next: num(x.nextFundingTime), price: num(x.markPrice) || num(x.lastPrice),
+                vol: num(x.turnover24h)
+              });
+            }
+          });
+          return o;
+        });
+      }
+    },
+    {
+      id: 'gate', name: 'Gate.io',
+      run: function() {
+        return Promise.all([
+          getJ('https://api.gateio.ws/api/v4/futures/usdt/contracts'),
+          getJ('https://api.gateio.ws/api/v4/futures/usdt/tickers')
+        ]).then(function(a) {
+          var v = {};
+          (a[1] || []).forEach(function(x) { v[x.contract] = num(x.volume_24h_quote); });
+          var o = [];
+          (a[0] || []).forEach(function(x) {
+            var c = cut(x.name, '_USDT');
+            if (c !== '') {
+              o.push({
+                coin: c, rate: num(x.funding_rate),
+                ih: (num(x.funding_interval) || 28800) / 3600,
+                next: num(x.funding_next_apply) * 1000,
+                price: num(x.mark_price), vol: v[x.name] || 0
+              });
+            }
+          });
+          return o;
+        });
+      }
+    },
+    {
+      id: 'mexc', name: 'MEXC',
+      run: function() {
+        return Promise.all([
+          getJ('https://contract.mexc.com/api/v1/contract/funding_rate'),
+          getJ('https://contract.mexc.com/api/v1/contract/ticker')
+        ]).then(function(a) {
+          var v = {}, p = {};
+          ((a[1] && a[1].data) || []).forEach(function(x) {
+            v[x.symbol] = num(x.amount24);
+            p[x.symbol] = num(x.lastPrice);
+          });
+          var o = [];
+          ((a[0] && a[0].data) || []).forEach(function(x) {
+            var c = cut(x.symbol, '_USDT');
+            if (c !== '') {
+              o.push({
+                coin: c, rate: num(x.fundingRate), ih: num(x.collectCycle) || 8,
+                next: num(x.nextSettleTime), price: p[x.symbol] || 0, vol: v[x.symbol] || 0
+              });
+            }
+          });
+          return o;
+        });
+      }
+    },
+    {
+      id: 'okx', name: 'OKX',
+      run: function() {
+        return Promise.all([
+          getJ('https://www.okx.com/api/v5/public/funding-rate?instId=ANY'),
+          getJ('https://www.okx.com/api/v5/market/tickers?instType=SWAP')
+        ]).then(function(a) {
+          var p = {}, v = {};
+          ((a[1] && a[1].data) || []).forEach(function(x) {
+            p[x.instId] = num(x.last);
+            v[x.instId] = num(x.volCcy24h) * num(x.last);
+          });
+          var o = [];
+          ((a[0] && a[0].data) || []).forEac
